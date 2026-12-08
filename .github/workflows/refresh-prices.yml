@@ -1,0 +1,19 @@
+name: Refresh prices
+
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull supplier prices
+        run: node scripts/refresh-prices.mjs
+        env:
+          PRICE_FEED_TOKEN: ${{ secrets.PRICE_FEED_TOKEN }}
